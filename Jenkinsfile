@@ -32,14 +32,18 @@ pipeline {
         }
 
         stage('SonarQube Analysis') {
-            steps {
-                echo 'Analyzing source code'
-                withSonarQubeEnv('SonarQube') {
-                    sh '/opt/homebrew/bin/mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
-                }
-            }
+    steps {
+        echo 'Analyzing source code'
+
+        withSonarQubeEnv('SonarQube') {
+            sh '''
+                /opt/homebrew/bin/mvn clean verify \
+                org.sonarsource.scanner.maven:sonar-maven-plugin:5.2.0.4988:sonar \
+                -Dsonar.projectKey=Jenkins-Calculator
+            '''
         }
     }
+}
 
     post {
         success {
