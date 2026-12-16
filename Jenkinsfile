@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -12,21 +13,21 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building Java project'
-                sh 'mvn clean compile'
+                sh '/opt/homebrew/bin/mvn clean compile'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Executing test cases'
-                sh 'mvn test'
+                sh '/opt/homebrew/bin/mvn test'
             }
         }
 
         stage('Package') {
             steps {
                 echo 'Creating application package'
-                sh 'mvn package'
+                sh '/opt/homebrew/bin/mvn package'
             }
         }
 
@@ -34,7 +35,7 @@ pipeline {
             steps {
                 echo 'Analyzing source code'
                 withSonarQubeEnv('SonarQube') {
-                    sh 'mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
+                    sh '/opt/homebrew/bin/mvn sonar:sonar -Dsonar.projectKey=Jenkins-Calculator'
                 }
             }
         }
@@ -44,6 +45,7 @@ pipeline {
         success {
             echo 'Pipeline executed successfully'
         }
+
         failure {
             echo 'Pipeline execution failed'
         }
